@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K'intu Market – Del campo a tu mesa | Cusco, Perú</title>
+  <meta name="description" content="K'intu Market conecta directamente a pequeños productores agrícolas con compradores en la región Cusco, Perú. Compra fresco, apoya al productor local." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="app-wrapper">
+
+  <!-- Top nav -->
+  <header class="desktop-nav" id="desktopNav">
+    <div class="desktop-nav-brand">
+      <div class="brand-icon">🌿</div>
+      <span class="brand-name">K'intu<em>Market</em></span>
+    </div>
+    <div class="desktop-nav-links">
+      <a onclick="showScreen('home')" class="dnav-link" id="dnav-home">Inicio</a>
+      <a onclick="showScreen('marketplace')" class="dnav-link" id="dnav-marketplace">Marketplace</a>
+      <a onclick="showScreen('ferias')" class="dnav-link" id="dnav-ferias">Ferias</a>
+      <a onclick="showScreen('pedidos')" class="dnav-link" id="dnav-pedidos">Pedidos</a>
+      <a onclick="showScreen('perfil')" class="dnav-link" id="dnav-perfil">Perfil</a>
+    </div>
+    <div class="desktop-nav-actions">
+      <button class="btn-outline-sm">Iniciar sesión</button>
+      <button class="btn-primary-sm" onclick="showScreen('home')">Registrarse</button>
+    </div>
+  </header>
+
+  <!-- Phone frame -->
+  <div class="phone-frame">
+    <div class="phone-notch"></div>
+    <div class="phone-screen" id="phoneScreen">
+
+      <!-- ════════════════════════ SCREEN 1: SPLASH ════════════════════════ -->
+      <div class="screen active" id="screen-splash">
+        <div class="splash-bg">
+          <div class="splash-andean-top"></div>
+          <div class="splash-content">
+            <div class="splash-logo-wrap">
+              <div class="splash-leaf-ring">
+                <span class="leaf-big">🌿</span>
+              </div>
+              <h1 class="splash-title">K'intu<br><span>Market</span></h1>
+              <p class="splash-tagline">Del campo a tu mesa</p>
+            </div>
+            <div class="splash-illustration">
+              <img src="hero_illustration.png" alt="Agricultores del Cusco" class="splash-img" />
+              <div class="splash-illus-fallback">
+                <div class="si-mountain">⛰️</div>
+                <div class="si-row">
+                  <span class="si-farmer">👨‍🌾</span>
+                  <span class="si-conn">— 📱 —</span>
+                  <span class="si-buyer">🛒</span>
+                </div>
+                <div class="si-products">🌽 🥔 🫘 🌿 🧅</div>
+              </div>
+            </div>
+            <p class="splash-desc">Conectamos productores agrícolas<br>del Cusco con compradores locales</p>
+            <button class="btn-splash" onclick="showScreen('home')">
+              Comenzar
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <p class="splash-login" onclick="showScreen('home')">¿Ya tienes cuenta? <strong>Iniciar sesión</strong></p>
+          </div>
+          <div class="splash-andean-bottom"></div>
+        </div>
+      </div>
+
+      <!-- ════════════════════════ SCREEN 2: INICIO ════════════════════════ -->
+      <div class="screen" id="screen-home">
+        <div class="screen-scroll">
+          <div class="home-topbar">
+            <div>
+              <p class="greeting-sub">Buenos días 🌄</p>
+              <h2 class="greeting-name">Bienvenido a K'intu</h2>
+            </div>
+            <button class="notif-btn" aria-label="Notificaciones">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="notif-dot"></span>
+            </button>
+          </div>
+
+          <div class="search-wrap">
+            <div class="search-bar">
+              <svg class="search-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="#aaa" stroke-width="2"/><path d="m21 21-4.35-4.35" stroke="#aaa" stroke-width="2" stroke-linecap="round"/></svg>
+              <input type="text" id="home-search" placeholder="Buscar productos, productores o ferias..." class="search-input" />
+              <button class="filter-pill-btn" aria-label="Filtros">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><line x1="4" y1="6" x2="20" y2="6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><line x1="8" y1="12" x2="16" y2="12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><line x1="11" y1="18" x2="13" y2="18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero banner -->
+          <div class="home-banner" onclick="showScreen('marketplace')">
+            <div class="banner-text">
+              <span class="banner-tag">🌽 Temporada de cosecha</span>
+              <h3>Productos frescos<br>del Valle Sagrado</h3>
+              <span class="banner-cta-link">Explorar ahora →</span>
+            </div>
+            <div class="banner-img-side">
+              <img src="products_hero.png" alt="Productos frescos" class="banner-img" />
+              <div class="banner-emoji-fallback">🌽🥔🫘</div>
+            </div>
+          </div>
+
+          <!-- Quick access -->
+          <div class="section-header">
+            <h3>Accesos rápidos</h3>
+          </div>
+          <div class="quick-access-grid">
+            <button class="qa-card" onclick="showScreen('marketplace')" id="qa-marketplace">
+              <div class="qa-icon-wrap qa-green">🛒</div>
+              <span>Marketplace</span>
+            </button>
+            <button class="qa-card" onclick="showScreen('ferias')" id="qa-ferias">
+              <div class="qa-icon-wrap qa-brown">📅</div>
+              <span>Ferias</span>
+            </button>
+            <button class="qa-card" onclick="showScreen('productores')" id="qa-productores">
+              <div class="qa-icon-wrap qa-yellow">👨‍🌾</div>
+              <span>Productores</span>
+            </button>
+            <button class="qa-card" onclick="showScreen('precios')" id="qa-precios">
+              <div class="qa-icon-wrap qa-olive">📈</div>
+              <span>Precios del día</span>
+            </button>
+          </div>
+
+          <!-- This week fairs -->
+          <div class="section-header">
+            <h3>Ferias esta semana</h3>
+            <button class="see-all" onclick="showScreen('ferias')">Ver todas</button>
+          </div>
+          <div class="ferias-strip-scroll">
+            <div class="feria-pill active-pill">
+              <span class="fp-day">Mié</span>
+              <span class="fp-name">Urcos</span>
+              <span class="fp-count">45 prod.</span>
+            </div>
+            <div class="feria-pill" onclick="showScreen('ferias')">
+              <span class="fp-day">Vie</span>
+              <span class="fp-name">San Pedro</span>
+              <span class="fp-count">68 prod.</span>
+            </div>
+            <div class="feria-pill" onclick="showScreen('ferias')">
+              <span class="fp-day">Dom</span>
+              <span class="fp-name">Pisac</span>
+              <span class="fp-count">92 prod.</span>
+            </div>
+            <div class="feria-pill" onclick="showScreen('ferias')">
+              <span class="fp-day">Dom</span>
+              <span class="fp-name">Chinchero</span>
+              <span class="fp-count">37 prod.</span>
+            </div>
+          </div>
+
+          <!-- Featured products -->
+          <div class="section-header">
+            <h3>Productos destacados</h3>
+            <button class="see-all" onclick="showScreen('marketplace')">Ver más</button>
+          </div>
+          <div class="products-grid-2col">
+            <div class="product-card-2" onclick="showScreen('producto')">
+              <div class="pc2-img-wrap">
+                <div class="pc2-emoji">🌽</div>
+                <span class="pc2-badge fresh">Fresco</span>
+              </div>
+              <div class="pc2-body">
+                <h4>Maíz Morado</h4>
+                <p class="pc2-loc">📍 Pisac, Calca</p>
+                <div class="pc2-footer">
+                  <span class="pc2-price">S/ 3.50<small>/kg</small></span>
+                  <span class="pc2-stars">⭐ 4.8</span>
+                </div>
+                <button class="btn-card-2" onclick="event.stopPropagation(); showScreen('producto')">Ver producto</button>
+              </div>
+            </div>
+            <div class="product-card-2" onclick="showScreen('producto')">
+              <div class="pc2-img-wrap">
+                <div class="pc2-emoji">🥔</div>
+                <span class="pc2-badge organic">Orgánico</span>
+              </div>
+              <div class="pc2-body">
+                <h4>Papa Nativa</h4>
+                <p class="pc2-loc">📍 Urcos, Quispicanchi</p>
+                <div class="pc2-footer">
+                  <span class="pc2-price">S/ 2.80<small>/kg</small></span>
+                  <span class="pc2-stars">⭐ 4.9</span>
+                </div>
+                <button class="btn-card-2" onclick="event.stopPropagation(); showScreen('producto')">Ver producto</button>
+              </div>
+            </div>
+            <div class="product-card-2" onclick="showScreen('producto')">
+              <div class="pc2-img-wrap">
+                <div class="pc2-emoji">🫘</div>
+                <span class="pc2-badge premium">Premium</span>
+              </div>
+              <div class="pc2-body">
+                <h4>Quinua Real</h4>
+                <p class="pc2-loc">📍 Chinchero, Urubamba</p>
+                <div class="pc2-footer">
+                  <span class="pc2-price">S/ 8.00<small>/kg</small></span>
+                  <span class="pc2-stars">⭐ 5.0</span>
+                </div>
+                <button class="btn-card-2" onclick="event.stopPropagation(); showScreen('producto')">Ver producto</button>
+              </div>
+            </div>
+            <div class="product-card-2" onclick="showScreen('producto')">
+              <div class="pc2-img-wrap">
+                <div class="pc2-emoji">🧅</div>
+              </div>
+              <div class="pc2-body">
+                <h4>Cebolla Roja</h4>
+                <p class="pc2-loc">📍 Calca, Calca</p>
+                <div class="pc2-footer">
+                  <span class="pc2-price">S/ 1.50<small>/kg</small></span>
+                  <span class="pc2-stars">⭐ 4.6</span>
+                </div>
+                <button class="btn-card-2" onclick="event.stopPropagation(); showScreen('producto')">Ver producto</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top producers -->
+          <div class="section-header">
+            <h3>Productores destacados</h3>
+            <button class="see-all" onclick="showScreen('productores')">Ver todos</button>
+          </div>
+          <div class="producers-row">
+            <div class="producer-chip" onclick="showScreen('productor')">
+              <div class="prchip-avatar">👩‍🌾</div>
+              <p>María Q.</p>
+              <span>⭐ 4.9</span>
+            </div>
+            <div class="producer-chip" onclick="showScreen('productor')">
+              <div class="prchip-avatar">👨‍🌾</div>
+              <p>Carlos H.</p>
+              <span>⭐ 4.8</span>
+            </div>
+            <div class="producer-chip" onclick="showScreen('productor')">
+              <div class="prchip-avatar">👩‍🌾</div>
+              <p>Rosa M.</p>
+              <span>⭐ 5.0</span>
+            </div>
+            <div class="producer-chip" onclick="showScreen('productor')">
+              <div class="prchip-avatar">👨‍🌾</div>
+              <p>Juan C.</p>
+              <span>⭐ 4.7</span>
+            </div>
+          </div>
+          <div class="bottom-spacer"></div>
+        </div>
+        <nav class="bottom-nav" id="bnav-home-screen">
+          <button class="bnav-btn active" onclick="showScreen('home')" id="bn-home-1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="9 22 9 12 15 12 15 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Inicio</span></button>
+          <button class="bnav-btn" onclick="showScreen('marketplace')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 10a4 4 0 0 1-8 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mercado</span></button>
+          <button class="bnav-btn" onclick="showScreen('ferias')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2"/><line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Ferias</span></button>
+          <button class="bnav-btn" onclick="showScreen('pedidos')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="9" y="3" width="6" height="4" rx="1" ry="1" stroke="currentColor" stroke-width="2"/><line x1="9" y1="12" x2="15" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="9" y1="16" x2="13" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Pedidos</span></button>
+          <button class="bnav-btn" onclick="showScreen('perfil')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/></svg><span>Perfil</span></button>
+        </nav>
+      </div>
+
+      <!-- ════════════════════════ SCREEN 3: MARKETPLACE ════════════════════════ -->
+      <div class="screen" id="screen-marketplace">
+        <div class="screen-scroll">
+          <div class="screen-topbar">
+            <h2 class="screen-title">Marketplace</h2>
+            <button class="icon-btn" aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          </div>
+
+          <div class="filter-row">
+            <select class="filter-sel" aria-label="Provincia"><option>Provincia</option><option>Cusco</option><option>Quispicanchi</option><option>Calca</option><option>Urubamba</option><option>Paucartambo</option></select>
+            <select class="filter-sel" aria-label="Distrito"><option>Distrito</option><option>Pisac</option><option>Urcos</option><option>Chinchero</option><option>Oropesa</option></select>
+            <select class="filter-sel" aria-label="Categoría"><option>Categoría</option><option>Tubérculos</option><option>Cereales</option><option>Verduras</option><option>Frutas</option><option>Legumbres</option></select>
+            <select class="filter-sel" aria-label="Precio"><option>Precio</option><option>Menor precio</option><option>Mayor precio</option></select>
+            <select class="filter-sel" aria-label="Calidad"><option>Calidad</option><option>Premium</option><option>Orgánico</option><option>Primera</option></select>
+          </div>
+
+          <div class="chips-row">
+            <span class="chip-active">Todo ✕</span>
+            <span class="chip">Orgánico</span>
+            <span class="chip">Tubérculos</span>
+            <span class="chip">Pisac</span>
+          </div>
+
+          <p class="results-label">124 productos encontrados</p>
+
+          <div class="compare-bar" id="compareBar">
+            <div class="compare-bar-copy">
+              <strong>Comparar productos</strong>
+              <p>Selecciona hasta 3 productos para ver precio, calidad y calificación juntos.</p>
+            </div>
+            <button class="btn-ghost-lg disabled" id="compareGoBtn" onclick="openCompare()" disabled>Ver comparación</button>
+          </div>
+
+          <div class="mkt-list">
+            <div class="mkt-card" onclick="showScreen('producto')">
+              <div class="mkt-img"><span class="mkt-emoji">🌽</span></div>
+              <div class="mkt-body">
+                <div class="mkt-top-row">
+                  <div class="mkt-left">
+                    <h4>Maíz Morado Gigante</h4>
+                    <p class="mkt-producer">👨‍🌾 Carlos Huanca</p>
+                    <p class="mkt-loc">📍 Pisac, Calca</p>
+                  </div>
+                  <div class="mkt-right">
+                    <span class="mkt-price">S/ 3.50</span>
+                    <small class="mkt-unit">/kg</small>
+                    <div class="mkt-stars">⭐ 4.8</div>
+                  </div>
+                </div>
+                <div class="mkt-bottom-row">
+                  <span class="qbadge organic-b">Orgánico</span>
+                  <span class="qty-info">Disp: 120 kg</span>
+                  <button class="btn-compare" onclick="event.stopPropagation(); toggleCompare(event, this)"
+                    data-product="Maíz Morado Gigante"
+                    data-price="3.50"
+                    data-rating="4.8"
+                    data-producer="Carlos Huanca"
+                    data-origin="Pisac, Calca"
+                    data-quality="Orgánico">
+                    + Comparar
+                  </button>
+                  <button class="btn-ver-prod" onclick="event.stopPropagation();showScreen('producto')">Ver producto</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mkt-card" onclick="showScreen('producto')">
+              <div class="mkt-img"><span class="mkt-emoji">🥔</span></div>
+              <div class="mkt-body">
+                <div class="mkt-top-row">
+                  <div class="mkt-left">
+                    <h4>Papa Huayro Nativa</h4>
+                    <p class="mkt-producer">👩‍🌾 María Quispe</p>
+                    <p class="mkt-loc">📍 Urcos, Quispicanchi</p>
+                  </div>
+                  <div class="mkt-right">
+                    <span class="mkt-price">S/ 2.80</span>
+                    <small class="mkt-unit">/kg</small>
+                    <div class="mkt-stars">⭐ 4.9</div>
+                  </div>
+                </div>
+                <div class="mkt-bottom-row">
+                  <span class="qbadge first-b">Primera</span>
+                  <span class="qty-info">Disp: 85 kg</span>
+                  <button class="btn-compare" onclick="event.stopPropagation(); toggleCompare(event, this)"
+                    data-product="Papa Huayro Nativa"
+                    data-price="2.80"
+                    data-rating="4.9"
+                    data-producer="María Quispe"
+                    data-origin="Urcos, Quispicanchi"
+                    data-quality="Primera">
+                    + Comparar
+                  </button>
+                  <button class="btn-ver-prod" onclick="event.stopPropagation();showScreen('producto')">Ver producto</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mkt-card" onclick="showScreen('producto')">
+              <div class="mkt-img"><span class="mkt-emoji">🫘</span></div>
+              <div class="mkt-body">
+                <div class="mkt-top-row">
+                  <div class="mkt-left">
+                    <h4>Quinua Blanca Real</h4>
+                    <p class="mkt-producer">👩‍🌾 Rosa Mamani</p>
+                    <p class="mkt-loc">📍 Chinchero, Urubamba</p>
+                  </div>
+                  <div class="mkt-right">
+                    <span class="mkt-price">S/ 8.00</span>
+                    <small class="mkt-unit">/kg</small>
+                    <div class="mkt-stars">⭐ 5.0</div>
+                  </div>
+                </div>
+                <div class="mkt-bottom-row">
+                  <span class="qbadge premium-b">Premium</span>
+                  <span class="qty-info">Disp: 60 kg</span>
+                  <button class="btn-compare" onclick="event.stopPropagation(); toggleCompare(event, this)"
+                    data-product="Quinua Blanca Real"
+                    data-price="8.00"
+                    data-rating="5.0"
+                    data-producer="Rosa Mamani"
+                    data-origin="Chinchero, Urubamba"
+                    data-quality="Premium">
+                    + Comparar
+                  </button>
+                  <button class="btn-ver-prod" onclick="event.stopPropagation();showScreen('producto')">Ver producto</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mkt-card" onclick="showScreen('producto')">
+              <div class="mkt-img"><span class="mkt-emoji">🌿</span></div>
+              <div class="mkt-body">
+                <div class="mkt-top-row">
+                  <div class="mkt-left">
+                    <h4>Hierbaluisa Fresca</h4>
+                    <p class="mkt-producer">👨‍🌾 Juan Ccallo</p>
+                    <p class="mkt-loc">📍 Oropesa, Quispicanchi</p>
+                  </div>
+                  <div class="mkt-right">
+                    <span class="mkt-price">S/ 1.20</span>
+                    <small class="mkt-unit">/atado</small>
+                    <div class="mkt-stars">⭐ 4.7</div>
+                  </div>
+                </div>
+                <div class="mkt-bottom-row">
+                  <span class="qbadge organic-b">Orgánico</span>
+                  <span class="qty-info">Disp: 200 atados</span>
+                  <button class="btn-compare" onclick="event.stopPropagation(); toggleCompare(event, this)"
+                    data-product="Hierbaluisa Fresca"
+                    data-price="1.20"
+                    data-rating="4.7"
+                    data-producer="Juan Ccallo"
+                    data-origin="Oropesa, Quispicanchi"
+                    data-quality="Orgánico">
+                    + Comparar
+                  </button>
+                  <button class="btn-ver-prod" onclick="event.stopPropagation();showScreen('producto')">Ver producto</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mkt-card" onclick="showScreen('producto')">
+              <div class="mkt-img"><span class="mkt-emoji">🧅</span></div>
+              <div class="mkt-body">
+                <div class="mkt-top-row">
+                  <div class="mkt-left">
+                    <h4>Cebolla Roja</h4>
+                    <p class="mkt-producer">👩‍🌾 Elena Ttito</p>
+                    <p class="mkt-loc">📍 Calca, Calca</p>
+                  </div>
+                  <div class="mkt-right">
+                    <span class="mkt-price">S/ 1.50</span>
+                    <small class="mkt-unit">/kg</small>
+                    <div class="mkt-stars">⭐ 4.6</div>
+                  </div>
+                </div>
+                <div class="mkt-bottom-row">
+                  <span class="qbadge first-b">Primera</span>
+                  <span class="qty-info">Disp: 150 kg</span>
+                  <button class="btn-compare" onclick="event.stopPropagation(); toggleCompare(event, this)"
+                    data-product="Cebolla Roja"
+                    data-price="1.50"
+                    data-rating="4.6"
+                    data-producer="Elena Ttito"
+                    data-origin="Calca, Calca"
+                    data-quality="Primera">
+                    + Comparar
+                  </button>
+                  <button class="btn-ver-prod" onclick="event.stopPropagation();showScreen('producto')">Ver producto</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bottom-spacer"></div>
+        </div>
+        <nav class="bottom-nav">
+          <button class="bnav-btn" onclick="showScreen('home')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="9 22 9 12 15 12 15 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Inicio</span></button>
+          <button class="bnav-btn active" onclick="showScreen('marketplace')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 10a4 4 0 0 1-8 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mercado</span></button>
+          <button class="bnav-btn" onclick="showScreen('ferias')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2"/><line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Ferias</span></button>
+          <button class="bnav-btn" onclick="showScreen('pedidos')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="9" y="3" width="6" height="4" rx="1" ry="1" stroke="currentColor" stroke-width="2"/><line x1="9" y1="12" x2="15" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="9" y1="16" x2="13" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Pedidos</span></button>
+          <button class="bnav-btn" onclick="showScreen('perfil')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/></svg><span>Perfil</span></button>
+        </nav>
+      </div>
+
+      <!-- ════════════════════════ SCREEN 4: DETALLE PRODUCTO ════════════════════════ -->
+      <div class="screen" id="screen-producto">
+        <div class="screen-scroll">
+          <div class="back-topbar">
+            <button class="back-btn" onclick="goBack()" aria-label="Volver"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <h2>Detalle del Producto</h2>
+            <button class="icon-btn" aria-label="Favorito">❤️</button>
+          </div>
+
+          <div class="product-hero-wrap">
+            <div class="product-hero-emoji">🌽</div>
+            <span class="product-hero-label">Orgánico · Primera calidad</span>
+          </div>
+
+          <div class="detail-sheet">
+            <div class="detail-title-row">
+              <div>
+                <h2 class="detail-pname">Maíz Morado Gigante</h2>
+                <p class="detail-latin">Zea mays L. indurata</p>
+              </div>
+              <div class="detail-price-col">
+                <span class="detail-price">S/ 3.50</span>
+                <small>/kg</small>
+              </div>
+            </div>
+
+            <div class="detail-stars-row">
+              <span>⭐⭐⭐⭐⭐</span>
+              <span class="detail-reviews">4.8 · 124 reseñas</span>
+            </div>
+            <div class="detail-rate-row">
+              <div class="detail-rate-summary">
+                <strong>Calificación promedio</strong>
+                <small>162 opiniones · Calidad y servicio</small>
+              </div>
+              <button class="btn-sec-lg" onclick="toggleRatingPanel()">Calificar</button>
+            </div>
+            <div class="rating-panel" id="ratingPanel">
+              <p class="rating-panel-text">Selecciona estrellas y comparte tu opinión:</p>
+              <div class="star-picker">
+                <button class="star-btn" type="button" data-value="1" onclick="setRating(1)">★</button>
+                <button class="star-btn" type="button" data-value="2" onclick="setRating(2)">★</button>
+                <button class="star-btn" type="button" data-value="3" onclick="setRating(3)">★</button>
+                <button class="star-btn" type="button" data-value="4" onclick="setRating(4)">★</button>
+                <button class="star-btn" type="button" data-value="5" onclick="setRating(5)">★</button>
+              </div>
+              <textarea id="ratingText" class="textarea-inp" placeholder="Qué te gustó del producto..." rows="4"></textarea>
+              <button class="btn-prim-lg" onclick="submitRating()">Enviar reseña</button>
+            </div>
+
+            <div class="info-grid-4">
+              <div class="ig-item">
+                <span class="ig-icon">📦</span>
+                <small>Disponible</small>
+                <p>120 kg</p>
+              </div>
+              <div class="ig-item">
+                <span class="ig-icon">🏆</span>
+                <small>Calidad</small>
+                <p>Orgánico</p>
+              </div>
+              <div class="ig-item">
+                <span class="ig-icon">🌱</span>
+                <small>Cosecha</small>
+                <p>15 Jul 2026</p>
+              </div>
+              <div class="ig-item">
+                <span class="ig-icon">📍</span>
+                <small>Ubicación</small>
+                <p>Pisac, Calca</p>
+              </div>
+            </div>
+
+            <hr class="divider"/>
+
+            <div class="producer-mini-row" onclick="showScreen('productor')">
+              <div class="pmr-avatar">👨‍🌾</div>
+              <div class="pmr-info">
+                <h4>Carlos Huanca Ccahuana</h4>
+                <p>Productor certificado · Pisac</p>
+                <span>⭐ 4.9 · 89 ventas</span>
+              </div>
+              <button class="pmr-arrow">›</button>
+            </div>
+
+            <hr class="divider"/>
+
+            <h4 class="detail-sec-title">Descripción</h4>
+            <p class="detail-desc-text">Maíz morado de altitud cultivado de manera tradicional en los valles del Sagrado. Rico en antocianinas, ideal para chicha morada y mazamorra. Variedad ancestral conservada por generaciones.</p>
+
+            <div class="qty-row">
+              <span class="qty-label">Cantidad:</span>
+              <div class="qty-ctrl">
+                <button class="qty-btn" onclick="changeQty(-1)" aria-label="Reducir">−</button>
+                <span class="qty-num" id="qty-val">2</span>
+                <button class="qty-btn" onclick="changeQty(1)" aria-label="Aumentar">+</button>
+              </div>
+              <span class="qty-unit">kg</span>
+              <span class="qty-total" id="qty-subtotal">= S/ 7.00</span>
+            </div>
+          </div>
+
+          <div class="detail-action-btns">
+            <button class="btn-prim-lg" onclick="showScreen('reserva')">🛒 Comprar ahora</button>
+            <button class="btn-sec-lg" onclick="showScreen('reserva')">📅 Reservar para feria</button>
+            <button class="btn-ghost-lg" onclick="showScreen('productor')">📞 Contactar productor</button>
+          </div>
+          <div class="bottom-spacer"></div>
+        </div>
+      </div>
+
+      <!-- ════════════════════════ SCREEN 5: PERFIL PRODUCTOR ════════════════════════ -->
+      <div class="screen" id="screen-productor">
+        <div class="screen-scroll">
+          <div class="back-topbar over-hero-bar">
+            <button class="back-btn white-back" onclick="goBack()" aria-label="Volver"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 19l-7-7 7-7" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <h2 style="color:white">Perfil del Productor</h2>
+            <button class="icon-btn" style="color:white">⋯</button>
+          </div>
+
+          <div class="prod-hero-bg">
+            <div class="prod-hero-content">
+              <div class="prod-big-avatar">👨‍🌾</div>
+              <h2 class="prod-name">Carlos Huanca Ccahuana</h2>
+              <p class="prod-loc">📍 Pisac, Calca · Cusco</p>
+              <div class="prod-badges-row">
+                <span class="prod-badge-green">⭐ 4.9</span>
+                <span class="prod-badge-outline">89 ventas</span>
+                <span class="prod-badge-outline">12 productos</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="prod-body-scroll">
+            <p class="prod-bio">Agricultor con 15 años de experiencia en cultivos andinos nativos. Especializado en maíz, papa nativa y quinua. Practico la agricultura orgánica preservando las técnicas ancestrales de mis abuelos.</p>
+
+            <h3 class="sec-label">Sus productos</h3>
+            <div class="prod-products-mini">
+              <div class="ppm-item" onclick="showScreen('producto')">
+                <div class="ppm-emoji">🌽</div>
+                <p>Maíz Morado</p>
+                <span>S/ 3.50/kg</span>
+              </div>
+              <div class="ppm-item" onclick="showScreen('producto')">
+                <div class="ppm-emoji">🥔</div>
+                <p>Papa Nativa</p>
+                <span>S/ 2.80/kg</span>
+              </div>
+              <div class="ppm-item" onclick="showScreen('producto')">
+                <div class="ppm-emoji">🌾</div>
+                <p>Trigo</p>
+                <span>S/ 2.00/kg</span>
+              </div>
+              <div class="ppm-item" onclick="showScreen('producto')">
+                <div class="ppm-emoji">🫘</div>
+                <p>Habas</p>
+                <span>S/ 3.00/kg</span>
+              </div>
+            </div>
+
+            <h3 class="sec-label">Ferias donde participa</h3>
+            <div class="prod-ferias-list">
+              <div class="pfl-item" onclick="showScreen('feria-detalle')">
+                <div class="pfl-icon">🏪</div>
+                <div class="pfl-info">
+                  <h4>Feria de Urcos</h4>
+                  <p>📍 Urcos, Quispicanchi · Miércoles 6:00 am – 2:00 pm</p>
+                </div>
+                <button class="map-mini-btn" onclick="event.stopPropagation()">Ver ubicación</button>
+              </div>
+              <div class="pfl-item" onclick="showScreen('feria-detalle')">
+                <div class="pfl-icon">🏪</div>
+                <div class="pfl-info">
+                  <h4>Feria de San Pedro</h4>
+                  <p>📍 Cusco · Viernes 5:00 am – 1:00 pm</p>
+                </div>
+                <button class="map-mini-btn" onclick="event.stopPropagation()">Ver ubicación</button>
+              </div>
+              <div class="pfl-item" onclick="showScreen('feria-detalle')">
+                <div class="pfl-icon">🏪</div>
+                <div class="pfl-info">
+                  <h4>Feria de Pisac</h4>
+                  <p>📍 Pisac, Calca · Domingo 7:00 am – 3:00 pm</p>
+                </div>
+                <button class="map-mini-btn" onclick="event.stopPropagation()">Ver ubicación</button>
+              </div>
+            </div>
+
+            <button class="btn-prim-lg" onclick="showScreen('reserva')">Reservar producto</button>
+            <div class="bottom-spacer"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════════════════════════ SCREEN 6: DIRECTORIO FERIAS ════════════════════════ -->
+      <div class="screen" id="screen-ferias">
+        <div class="screen-scroll">
+          <div class="screen-topbar">
+            <h2 class="screen-title">Ferias Agrícolas</h2>
+            <button class="icon-btn" aria-label="Mapa">🗺️</button>
+          </div>
+
+          <div class="search-wrap">
+            <div class="search-bar">
+              <svg class="search-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="#aaa" stroke-width="2"/><path d="m21 21-4.35-4.35" stroke="#aaa" stroke-width="2" stroke-linecap="round"/></svg>
+              <input type="text" id="ferias-search" placeholder="Buscar por provincia, distrito o nombre..." class="search-input" />
+            </div>
+          </div>
+
+          <div class="province-tabs-row">
+            <button class="ptab active-ptab">Todas</button>
+            <button class="ptab">Cusco</button>
+            <button class="ptab">Quispicanchi</button>
+            <button class="ptab">Calca</button>
+            <button class="ptab">Urubamba</button>
+            <button class="ptab">Paucartambo</button>
+          </div>
+
+          <p class="results-label">18 ferias encontradas</p>
+
+          <div class="ferias-big-list">
+            <div class="province-grp-head"><span>📍 Quispicanchi</span></div>
+
+            <div class="feria-big-card" onclick="showScreen('feria-detalle')">
+              <div class="fbc-day"><span>Mié</span></div>
+              <div class="fbc-body">
+                <h4>Feria de Urcos</h4>
+                <p>📍 Urcos · 6:00 am – 2:00 pm</p>
+                <div class="fbc-meta">
+                  <span class="fbc-count">👨‍🌾 45 productores</span>
+                  <span class="fbc-active">Activa</span>
+                </div>
+              </div>
+              <button class="fbc-btn" onclick="event.stopPropagation();showScreen('feria-detalle')">Ver feria</button>
+            </div>
+
+            <div class="feria-big-card" onclick="showScreen('feria-detalle')">
+              <div class="fbc-day"><span>Dom</span></div>
+              <div class="fbc-body">
+                <h4>Feria de Ocongate</h4>
+                <p>📍 Ocongate · 7:00 am – 1:00 pm</p>
+                <div class="fbc-meta">
+                  <span class="fbc-count">👨‍🌾 32 productores</span>
+                  <span class="fbc-active">Activa</span>
+                </div>
+              </div>
+              <button class="fbc-btn" onclick="event.stopPropagation();showScreen('feria-detalle')">Ver feria</button>
+            </div>
+
+            <div class="province-grp-head"><span>📍 Calca</span></div>
+
+            <div class="feria-big-card" onclick="showScreen('feria-detalle')">
+              <div class="fbc-day"><span>Dom</span></div>
+              <div class="fbc-body">
+                <h4>Feria de Pisac</h4>
+                <p>📍 Pisac · 7:00 am – 3:00 pm</p>
+                <div class="fbc-meta">
+                  <span class="fbc-count">👨‍🌾 92 productores</span>
+                  <span class="fbc-active">Activa</span>
+                </div>
+              </div>
+              <button class="fbc-btn" onclick="event.stopPropagation();showScreen('feria-detalle')">Ver feria</button>
+            </div>
+
+            <div class="feria-big-card" onclick="showScreen('feria-detalle')">
+              <div class="fbc-day"><span>Sáb</span></div>
+              <div class="fbc-body">
+                <h4>Feria de Calca</h4>
+                <p>📍 Calca · 6:00 am – 12:00 pm</p>
+                <div class="fbc-meta">
+                  <span class="fbc-count">👨‍🌾 58 productores</span>
+                  <span class="fbc-active">Activa</span>
+                </div>
+              </div>
+              <button class="fbc-btn" onclick="event.stopPropagation();showScreen('feria-detalle')">Ver feria</button>
+            </div>
+
+            <div class="province-grp-head"><span>📍 Cusco</span></div>
+
+            <div class="feria-big-card" onclick="showScreen('feria-detalle')">
+              <div class="fbc-day featured-day"><span>Vie</span></div>
+              <div class="fbc-body">
+                <h4>Mercado de San Pedro</h4>
+                <p>📍 Centro Histórico · 5:00 am – 1:00 pm</p>
+                <div class="fbc-meta">
+                  <span class="fbc-count">👨‍🌾 68 productores</span>
+                  <span class="fbc-active">Activa</span>
+                </div>
+              </div>
+              <button class="fbc-btn" onclick="event.stopPropagation();showScreen('feria-detalle')">Ver feria</button>
+            </div>
+
+            <div class="province-grp-head"><span>📍 Urubamba</span></div>
+
+            <div class="feria-big-card" onclick="showScreen('feria-detalle')">
+              <div class="fbc-day"><span>Dom</span></div>
+              <div class="fbc-body">
+                <h4>Feria de Chinchero</h4>
+                <p>📍 Chinchero · 7:00 am – 2:00 pm</p>
+                <div class="fbc-meta">
+                  <span class="fbc-count">👨‍🌾 37 productores</span>
+                  <span class="fbc-active">Activa</span>
+                </div>
+              </div>
+              <button class="fbc-btn" onclick="event.stopPropagation();showScreen('feria-detalle')">Ver feria</button>
+            </div>
+          </div>
+          <div class="bottom-spacer"></div>
+        </div>
+        <nav class="bottom-nav">
+          <button class="bnav-btn" onclick="showScreen('home')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="9 22 9 12 15 12 15 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Inicio</span></button>
+          <button class="bnav-btn" onclick="showScreen('marketplace')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 10a4 4 0 0 1-8 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mercado</span></button>
+          <button class="bnav-btn active" onclick="showScreen('ferias')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2"/><line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Ferias</span></button>
+          <button class="bnav-btn" onclick="showScreen('pedidos')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="9" y="3" width="6" height="4" rx="1" ry="1" stroke="currentColor" stroke-width="2"/><line x1="9" y1="12" x2="15" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="9" y1="16" x2="13" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Pedidos</span></button>
+          <button class="bnav-btn" onclick="showScreen('perfil')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/></svg><span>Perfil</span></button>
+        </nav>
+      </div>
+
+      <!-- ════════════════════════ SCREEN 7: DETALLE FERIA ════════════════════════ -->
+      <div class="screen" id="screen-feria-detalle">
+        <div class="screen-scroll">
+          <div class="back-topbar">
+            <button class="back-btn" onclick="goBack()" aria-label="Volver"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <h2>Detalle de la Feria</h2>
+            <button class="icon-btn" aria-label="Compartir">🔗</button>
+          </div>
+
+          <div class="map-mock">
+            <div class="map-streets">
+              <div class="map-street h" style="top:30%"></div>
+              <div class="map-street h" style="top:60%"></div>
+              <div class="map-street v" style="left:35%"></div>
+              <div class="map-street v" style="left:65%"></div>
+              <div class="map-block" style="top:10%;left:10%;width:22%;height:17%"></div>
+              <div class="map-block" style="top:10%;left:38%;width:24%;height:17%"></div>
+              <div class="map-block" style="top:10%;left:68%;width:20%;height:17%"></div>
+              <div class="map-block" style="top:33%;left:10%;width:22%;height:24%"></div>
+              <div class="map-block" style="top:63%;left:10%;width:22%;height:24%"></div>
+              <div class="map-block" style="top:63%;left:38%;width:24%;height:24%"></div>
+              <div class="map-block" style="top:63%;left:68%;width:20%;height:24%"></div>
+            </div>
+            <div class="map-pin-marker">
+              <div class="map-pin-circle">📍</div>
+              <div class="map-pin-label">Feria de Urcos</div>
+            </div>
+          </div>
+
+          <div class="feria-detail-panel">
+            <div class="fdp-header">
+              <div>
+                <h2>Feria de Urcos</h2>
+                <p class="fdp-loc">📍 Urcos, Quispicanchi</p>
+              </div>
+              <div class="fdp-day-pill">Mié</div>
+            </div>
+
+            <div class="fdp-info-row">
+              <div class="fdp-info-item">
+                <span>🕐</span>
+                <div><small>Horario</small><p>6:00 am – 2:00 pm</p></div>
+              </div>
+              <div class="fdp-info-item">
+                <span>👨‍🌾</span>
+                <div><small>Productores</small><p>45 participantes</p></div>
+              </div>
+              <div class="fdp-info-item">
+                <span>📦</span>
+                <div><small>Productos</small><p>230+ disponibles</p></div>
+              </div>
+            </div>
+
+            <p class="fdp-desc">La Feria de Urcos es uno de los mercados agrícolas más importantes de la provincia de Quispicanchi. Reúne cada miércoles a productores de papa nativa, maíz, quinua y verduras de temporada.</p>
+
+            <h3 class="sec-label">Productores participantes</h3>
+            <div class="producers-row">
+              <div class="producer-chip" onclick="showScreen('productor')"><div class="prchip-avatar">👨‍🌾</div><p>Carlos H.</p><span>⭐ 4.9</span></div>
+              <div class="producer-chip" onclick="showScreen('productor')"><div class="prchip-avatar">👩‍🌾</div><p>María Q.</p><span>⭐ 4.8</span></div>
+              <div class="producer-chip" onclick="showScreen('productor')"><div class="prchip-avatar">👩‍🌾</div><p>Rosa M.</p><span>⭐ 5.0</span></div>
+              <div class="producer-chip" onclick="showScreen('productor')"><div class="prchip-avatar">👨‍🌾</div><p>Juan C.</p><span>⭐ 4.7</span></div>
+              <div class="producer-chip"><div class="prchip-avatar more-av">+41</div><p>más</p><span>&nbsp;</span></div>
+            </div>
+
+            <h3 class="sec-label">Productos destacados</h3>
+            <div class="feat-products-row">
+              <div class="fp-chip">🌽<p>Maíz</p></div>
+              <div class="fp-chip">🥔<p>Papa</p></div>
+              <div class="fp-chip">🫘<p>Quinua</p></div>
+              <div class="fp-chip">🌿<p>Hierbas</p></div>
+              <div class="fp-chip">🧅<p>Cebolla</p></div>
+              <div class="fp-chip">🥕<p>Zanahoria</p></div>
+            </div>
+
+            <button class="btn-prim-lg" onclick="showScreen('reserva')">📅 Reservar productos</button>
+            <div class="bottom-spacer"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════════════════════════ SCREEN 8: RESERVA ════════════════════════ -->
+      <div class="screen" id="screen-reserva">
+        <div class="screen-scroll">
+          <div class="back-topbar">
+            <button class="back-btn" onclick="goBack()" aria-label="Volver"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <h2>Hacer Reserva</h2>
+            <div></div>
+          </div>
+
+          <div class="reserva-form-wrap">
+            <div class="res-product-card">
+              <div class="rpc-emoji">🌽</div>
+              <div class="rpc-info">
+                <h4>Maíz Morado Gigante</h4>
+                <p>👨‍🌾 Carlos Huanca · Pisac</p>
+                <span class="rpc-price">S/ 3.50 / kg</span>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <label class="flabel">Cantidad (kg)</label>
+              <div class="qty-ctrl centered-qty">
+                <button class="qty-btn" onclick="changeQty2(-1)" aria-label="Reducir">−</button>
+                <span class="qty-num" id="qty-val2">2</span>
+                <button class="qty-btn" onclick="changeQty2(1)" aria-label="Aumentar">+</button>
+              </div>
+              <p class="form-hint-text">Total estimado: <strong id="total-price">S/ 7.00</strong></p>
+            </div>
+
+            <div class="form-block">
+              <label class="flabel">Modalidad de entrega</label>
+              <div class="radio-group">
+                <label class="radio-option" id="opt-delivery" onclick="selectOpt(this,'opt-feria')">
+                  <div class="radio-dot"></div>
+                  <div class="radio-text">
+                    <p>🚚 Entrega a domicilio</p>
+                    <small>Te llevamos el producto</small>
+                  </div>
+                </label>
+                <label class="radio-option selected-opt" id="opt-feria" onclick="selectOpt(this,'opt-delivery')">
+                  <div class="radio-dot active-dot"></div>
+                  <div class="radio-text">
+                    <p>🏪 Recoger en feria</p>
+                    <small>Recoge en la próxima feria</small>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <label class="flabel">Seleccionar feria</label>
+              <div class="feria-chips-sel">
+                <div class="fcs-chip fcs-selected" id="fcs-urcos" onclick="selFeria('fcs-urcos')">
+                  <span class="fcs-day">Mié</span>
+                  <div><p>Feria de Urcos</p><small>23 Jul 2026</small></div>
+                </div>
+                <div class="fcs-chip" id="fcs-pedro" onclick="selFeria('fcs-pedro')">
+                  <span class="fcs-day">Vie</span>
+                  <div><p>San Pedro</p><small>25 Jul 2026</small></div>
+                </div>
+                <div class="fcs-chip" id="fcs-pisac" onclick="selFeria('fcs-pisac')">
+                  <span class="fcs-day">Dom</span>
+                  <div><p>Feria Pisac</p><small>27 Jul 2026</small></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <label class="flabel" for="fecha-input">Fecha de recojo</label>
+              <input type="date" id="fecha-input" class="date-inp" value="2026-07-23" />
+            </div>
+
+            <div class="form-block">
+              <label class="flabel" for="notas-input">Notas adicionales (opcional)</label>
+              <textarea id="notas-input" class="textarea-inp" placeholder="Ej: Prefiero maíz bien seco..."></textarea>
+            </div>
+
+            <div class="order-sum-box">
+              <h4>Resumen del pedido</h4>
+              <div class="os-line"><span>Producto (2 kg)</span><span>S/ 7.00</span></div>
+              <div class="os-line"><span>Servicio</span><span>S/ 0.50</span></div>
+              <div class="os-line os-total"><span>Total</span><strong>S/ 7.50</strong></div>
+            </div>
+
+            <button class="btn-prim-lg confirm-big" onclick="showScreen('pedidos')">✅ Confirmar reserva</button>
+            <div class="bottom-spacer"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════════════════════════ SCREEN 9: MIS PEDIDOS ════════════════════════ -->
+      <div class="screen" id="screen-pedidos">
+        <div class="screen-scroll">
+          <div class="screen-topbar">
+            <h2 class="screen-title">Mis Pedidos</h2>
+            <button class="icon-btn" aria-label="Buscar">🔍</button>
+          </div>
+
+          <div class="status-tabs-row">
+            <button class="stab active-stab">Todos</button>
+            <button class="stab">Activos</button>
+            <button class="stab">Historial</button>
+          </div>
+
+          <div class="orders-list">
+            <div class="order-card order-confirmed">
+              <div class="order-head">
+                <div class="status-row"><span class="sdot green-dot"></span><span class="sstatus">Confirmado</span></div>
+                <span class="order-date">17 Jul 2026</span>
+              </div>
+              <div class="order-body">
+                <div class="order-emoji">🌽</div>
+                <div class="order-info">
+                  <h4>Maíz Morado · 2 kg</h4>
+                  <p>👨‍🌾 Carlos Huanca</p>
+                  <p class="order-modality">🏪 Recoger en Feria de Urcos</p>
+                  <p class="order-when">Mié 23 Jul · 6am – 2pm</p>
+                </div>
+                <strong class="order-price">S/ 7.50</strong>
+              </div>
+              <div class="order-foot">
+                <button class="order-btn">Ver detalles</button>
+                <button class="order-btn red-btn">Cancelar</button>
+              </div>
+            </div>
+
+            <div class="order-card order-preparing">
+              <div class="order-head">
+                <div class="status-row"><span class="sdot yellow-dot"></span><span class="sstatus">Preparando</span></div>
+                <span class="order-date">15 Jul 2026</span>
+              </div>
+              <div class="order-body">
+                <div class="order-emoji">🥔</div>
+                <div class="order-info">
+                  <h4>Papa Huayro · 5 kg</h4>
+                  <p>👩‍🌾 María Quispe</p>
+                  <p class="order-modality">🚚 Entrega a domicilio</p>
+                  <p class="order-when">Entrega est: 18 Jul 2026</p>
+                </div>
+                <strong class="order-price">S/ 14.00</strong>
+              </div>
+              <div class="order-progress-bar">
+                <div class="opb-fill" style="width:60%"></div>
+              </div>
+              <p class="order-progress-label">El productor está preparando tu pedido</p>
+            </div>
+
+            <div class="order-card order-ready">
+              <div class="order-head">
+                <div class="status-row"><span class="sdot blue-dot"></span><span class="sstatus">Listo para recoger</span></div>
+                <span class="order-date">12 Jul 2026</span>
+              </div>
+              <div class="order-body">
+                <div class="order-emoji">🫘</div>
+                <div class="order-info">
+                  <h4>Quinua Blanca · 3 kg</h4>
+                  <p>👩‍🌾 Rosa Mamani</p>
+                  <p class="order-modality">🏪 Feria de Pisac · Puesto C-12</p>
+                  <p class="order-when">Dom 13 Jul · 7am – 3pm</p>
+                </div>
+                <strong class="order-price">S/ 24.00</strong>
+              </div>
+              <div class="order-foot">
+                <button class="order-btn primary-order-btn">Ver código QR</button>
+                <button class="order-btn">Detalles</button>
+              </div>
+            </div>
+
+            <div class="hist-separator"><span>Historial de compras</span></div>
+
+            <div class="order-card order-done">
+              <div class="order-head">
+                <div class="status-row"><span class="sdot gray-dot"></span><span class="sstatus">Completado</span></div>
+                <span class="order-date">05 Jul 2026</span>
+              </div>
+              <div class="order-body">
+                <div class="order-emoji">🌿</div>
+                <div class="order-info">
+                  <h4>Hierbaluisa · 10 atados</h4>
+                  <p>👨‍🌾 Juan Ccallo</p>
+                  <p class="order-modality">🏪 Feria Ocongate</p>
+                </div>
+                <strong class="order-price">S/ 12.00</strong>
+              </div>
+              <div class="order-foot">
+                <button class="order-btn">Reseñar</button>
+                <button class="order-btn">Comprar de nuevo</button>
+              </div>
+            </div>
+          </div>
+          <div class="bottom-spacer"></div>
+        </div>
+        <nav class="bottom-nav">
+          <button class="bnav-btn" onclick="showScreen('home')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="9 22 9 12 15 12 15 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Inicio</span></button>
+          <button class="bnav-btn" onclick="showScreen('marketplace')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 10a4 4 0 0 1-8 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mercado</span></button>
+          <button class="bnav-btn" onclick="showScreen('ferias')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2"/><line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Ferias</span></button>
+          <button class="bnav-btn active" onclick="showScreen('pedidos')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="9" y="3" width="6" height="4" rx="1" ry="1" stroke="currentColor" stroke-width="2"/><line x1="9" y1="12" x2="15" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="9" y1="16" x2="13" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Pedidos</span></button>
+          <button class="bnav-btn" onclick="showScreen('perfil')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/></svg><span>Perfil</span></button>
+        </nav>
+      </div>
+
+      <!-- ════════════════════════ SCREEN 10: PERFIL ════════════════════════ -->
+      <div class="screen" id="screen-perfil">
+        <div class="screen-scroll">
+          <div class="screen-topbar">
+            <h2 class="screen-title">Mi Perfil</h2>
+            <button class="icon-btn" aria-label="Configuración">⚙️</button>
+          </div>
+
+          <div class="perfil-hero">
+            <div class="ph-avatar-wrap">
+              <div class="ph-avatar">🙍</div>
+              <button class="ph-edit-btn" aria-label="Editar foto">✏️</button>
+            </div>
+            <h3 class="ph-name">Lucía Mendoza</h3>
+            <p class="ph-loc">📍 Cusco, Cusco</p>
+            <div class="ph-stats">
+              <div class="ph-stat"><strong>12</strong><small>Compras</small></div>
+              <div class="ph-divider"></div>
+              <div class="ph-stat"><strong>3</strong><small>Ventas</small></div>
+              <div class="ph-divider"></div>
+              <div class="ph-stat"><strong>5</strong><small>Ferias</small></div>
+            </div>
+          </div>
+
+          <div class="perfil-menu-list">
+            <p class="menu-section-label">Mi actividad</p>
+
+            <button class="menu-item-btn" onclick="showScreen('pedidos')">
+              <div class="mi-icon mi-green">🛒</div>
+              <div class="mi-text"><p>Mis compras</p><small>12 pedidos realizados</small></div>
+              <span class="mi-arr">›</span>
+            </button>
+            <button class="menu-item-btn">
+              <div class="mi-icon mi-brown">💰</div>
+              <div class="mi-text"><p>Mis ventas</p><small>3 ventas realizadas</small></div>
+              <span class="mi-arr">›</span>
+            </button>
+            <button class="menu-item-btn">
+              <div class="mi-icon mi-yellow">🌾</div>
+              <div class="mi-text"><p>Mis productos</p><small>Gestionar publicaciones</small></div>
+              <span class="mi-arr">›</span>
+            </button>
+            <button class="menu-item-btn" onclick="showScreen('ferias')">
+              <div class="mi-icon mi-olive">📅</div>
+              <div class="mi-text"><p>Mis ferias</p><small>5 ferias guardadas</small></div>
+              <span class="mi-arr">›</span>
+            </button>
+
+            <p class="menu-section-label">Cuenta</p>
+
+            <button class="menu-item-btn">
+              <div class="mi-icon">👤</div>
+              <div class="mi-text"><p>Editar perfil</p><small>Nombre, foto, datos</small></div>
+              <span class="mi-arr">›</span>
+            </button>
+            <button class="menu-item-btn">
+              <div class="mi-icon">🔔</div>
+              <div class="mi-text"><p>Notificaciones</p><small>Alertas y avisos</small></div>
+              <span class="mi-arr">›</span>
+            </button>
+            <button class="menu-item-btn">
+              <div class="mi-icon">🛡️</div>
+              <div class="mi-text"><p>Privacidad y seguridad</p><small>Contraseña, datos personales</small></div>
+              <span class="mi-arr">›</span>
+            </button>
+            <button class="menu-item-btn">
+              <div class="mi-icon">⚙️</div>
+              <div class="mi-text"><p>Configuración</p><small>Idioma, región, tema</small></div>
+              <span class="mi-arr">›</span>
+            </button>
+            <button class="menu-item-btn">
+              <div class="mi-icon">❓</div>
+              <div class="mi-text"><p>Ayuda y soporte</p><small>Centro de ayuda</small></div>
+              <span class="mi-arr">›</span>
+            </button>
+
+            <button class="logout-big-btn" onclick="showScreen('splash')">🚪 Cerrar sesión</button>
+            <div class="bottom-spacer"></div>
+          </div>
+        </div>
+        <nav class="bottom-nav">
+          <button class="bnav-btn" onclick="showScreen('home')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="9 22 9 12 15 12 15 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Inicio</span></button>
+          <button class="bnav-btn" onclick="showScreen('marketplace')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 10a4 4 0 0 1-8 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mercado</span></button>
+          <button class="bnav-btn" onclick="showScreen('ferias')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2"/><line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Ferias</span></button>
+          <button class="bnav-btn" onclick="showScreen('pedidos')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="9" y="3" width="6" height="4" rx="1" ry="1" stroke="currentColor" stroke-width="2"/><line x1="9" y1="12" x2="15" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="9" y1="16" x2="13" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Pedidos</span></button>
+          <button class="bnav-btn active" onclick="showScreen('perfil')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/></svg><span>Perfil</span></button>
+        </nav>
+      </div>
+
+      <!-- ════════════════════════ SCREEN EXTRA: PRODUCTORES ════════════════════════ -->
+      <div class="screen" id="screen-productores">
+        <div class="screen-scroll">
+          <div class="back-topbar">
+            <button class="back-btn" onclick="goBack()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <h2>Productores</h2>
+            <button class="icon-btn">🔍</button>
+          </div>
+          <div class="search-wrap">
+            <div class="search-bar">
+              <svg class="search-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="#aaa" stroke-width="2"/><path d="m21 21-4.35-4.35" stroke="#aaa" stroke-width="2" stroke-linecap="round"/></svg>
+              <input type="text" placeholder="Buscar productor..." class="search-input" />
+            </div>
+          </div>
+          <div class="prod-dir-list">
+            <div class="pdir-card" onclick="showScreen('productor')">
+              <div class="pdir-av">👩‍🌾</div>
+              <div class="pdir-info">
+                <h4>María Quispe Huallpa</h4>
+                <p>📍 Urcos, Quispicanchi</p>
+                <p class="pdir-crops">🌽 Papa · Quinua · Habas</p>
+                <div class="pdir-meta"><span class="pdir-star">⭐ 4.9</span><span class="pdir-sales">89 ventas</span></div>
+              </div>
+            </div>
+            <div class="pdir-card" onclick="showScreen('productor')">
+              <div class="pdir-av">👨‍🌾</div>
+              <div class="pdir-info">
+                <h4>Carlos Huanca Ccahuana</h4>
+                <p>📍 Pisac, Calca</p>
+                <p class="pdir-crops">🌽 Maíz · Papa · Trigo</p>
+                <div class="pdir-meta"><span class="pdir-star">⭐ 4.8</span><span class="pdir-sales">76 ventas</span></div>
+              </div>
+            </div>
+            <div class="pdir-card" onclick="showScreen('productor')">
+              <div class="pdir-av">👩‍🌾</div>
+              <div class="pdir-info">
+                <h4>Rosa Mamani Condori</h4>
+                <p>📍 Chinchero, Urubamba</p>
+                <p class="pdir-crops">🫘 Quinua · Kiwicha · Cañihua</p>
+                <div class="pdir-meta"><span class="pdir-star">⭐ 5.0</span><span class="pdir-sales">112 ventas</span></div>
+              </div>
+            </div>
+            <div class="pdir-card" onclick="showScreen('productor')">
+              <div class="pdir-av">👨‍🌾</div>
+              <div class="pdir-info">
+                <h4>Juan Ccallo Quispe</h4>
+                <p>📍 Oropesa, Quispicanchi</p>
+                <p class="pdir-crops">🌿 Hierbas · Verduras</p>
+                <div class="pdir-meta"><span class="pdir-star">⭐ 4.7</span><span class="pdir-sales">54 ventas</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="bottom-spacer"></div>
+        </div>
+      </div>
+
+      <!-- ════════════════════════ SCREEN EXTRA: PRECIOS ════════════════════════ -->
+      <div class="screen" id="screen-precios">
+        <div class="screen-scroll">
+          <div class="back-topbar">
+            <button class="back-btn" onclick="goBack()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <h2>Precios del Día</h2>
+            <button class="icon-btn">📊</button>
+          </div>
+          <p class="prices-updated">Actualizado: Hoy, 17 Jul 2026 · 8:00 am</p>
+          <div class="prices-table">
+            <div class="prices-head"><span>Producto</span><span>Precio</span><span>Tendencia</span></div>
+            <div class="price-row-item"><span class="pri-em">🌽</span><span class="pri-name">Maíz Morado</span><span class="pri-price">S/ 3.50/kg</span><span class="pri-trend up">↑ 5%</span></div>
+            <div class="price-row-item"><span class="pri-em">🥔</span><span class="pri-name">Papa Huayro</span><span class="pri-price">S/ 2.80/kg</span><span class="pri-trend stable">→ 0%</span></div>
+            <div class="price-row-item"><span class="pri-em">🫘</span><span class="pri-name">Quinua Blanca</span><span class="pri-price">S/ 8.00/kg</span><span class="pri-trend down">↓ 2%</span></div>
+            <div class="price-row-item"><span class="pri-em">🌿</span><span class="pri-name">Hierbaluisa</span><span class="pri-price">S/ 1.20/atado</span><span class="pri-trend up">↑ 8%</span></div>
+            <div class="price-row-item"><span class="pri-em">🧅</span><span class="pri-name">Cebolla Roja</span><span class="pri-price">S/ 1.50/kg</span><span class="pri-trend stable">→ 0%</span></div>
+            <div class="price-row-item"><span class="pri-em">🥕</span><span class="pri-name">Zanahoria</span><span class="pri-price">S/ 1.80/kg</span><span class="pri-trend up">↑ 3%</span></div>
+            <div class="price-row-item"><span class="pri-em">🌾</span><span class="pri-name">Kiwicha</span><span class="pri-price">S/ 6.50/kg</span><span class="pri-trend down">↓ 4%</span></div>
+            <div class="price-row-item"><span class="pri-em">🫐</span><span class="pri-name">Cañihua</span><span class="pri-price">S/ 9.00/kg</span><span class="pri-trend stable">→ 0%</span></div>
+          </div>
+          <div class="bottom-spacer"></div>
+        </div>
+      </div>
+
+      <div class="screen" id="screen-compare">
+        <div class="screen-scroll">
+          <div class="back-topbar">
+            <button class="back-btn" onclick="goBack()" aria-label="Volver"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <h2>Comparar productos</h2>
+            <div></div>
+          </div>
+          <div class="compare-screen-body">
+            <p class="results-label">Selecciona hasta 3 productos para comparar.</p>
+            <div class="compare-list" id="compareList"></div>
+            <div class="compare-summary" id="compareSummary">
+              <div class="compare-item"><strong>Producto</strong></div>
+              <div class="compare-item"><strong>Precio</strong></div>
+              <div class="compare-item"><strong>Calidad</strong></div>
+              <div class="compare-item"><strong>Rating</strong></div>
+            </div>
+            <div class="bottom-spacer"></div>
+          </div>
+        </div>
+        <nav class="bottom-nav">
+          <button class="bnav-btn" onclick="showScreen('home')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="9 22 9 12 15 12 15 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Inicio</span></button>
+          <button class="bnav-btn" onclick="showScreen('marketplace')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 10a4 4 0 0 1-8 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mercado</span></button>
+          <button class="bnav-btn" onclick="showScreen('ferias')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2"/><line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Ferias</span></button>
+          <button class="bnav-btn" onclick="showScreen('pedidos')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="9" y="3" width="6" height="4" rx="1" ry="1" stroke="currentColor" stroke-width="2"/><line x1="9" y1="12" x2="15" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="9" y1="16" x2="13" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Pedidos</span></button>
+          <button class="bnav-btn" onclick="showScreen('perfil')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/></svg><span>Perfil</span></button>
+        </nav>
+      </div>
+
+    </div><!-- /phone-screen -->
+  </div><!-- /phone-frame -->
+
+  <!-- Screen Navigator Panel -->
+  <div class="nav-panel" id="navPanel">
+    <h4 class="nav-panel-title">🖥 Navegar pantallas</h4>
+    <div class="nav-panel-grid">
+      <button onclick="showScreen('splash')" class="np-btn" id="np-splash">1 · Splash</button>
+      <button onclick="showScreen('home')" class="np-btn" id="np-home">2 · Inicio</button>
+      <button onclick="showScreen('marketplace')" class="np-btn" id="np-marketplace">3 · Marketplace</button>
+      <button onclick="showScreen('producto')" class="np-btn" id="np-producto">4 · Producto</button>
+      <button onclick="showScreen('productor')" class="np-btn" id="np-productor">5 · Productor</button>
+      <button onclick="showScreen('ferias')" class="np-btn" id="np-ferias">6 · Ferias</button>
+      <button onclick="showScreen('feria-detalle')" class="np-btn" id="np-feria-detalle">7 · Det. Feria</button>
+      <button onclick="showScreen('reserva')" class="np-btn" id="np-reserva">8 · Reserva</button>
+      <button onclick="showScreen('pedidos')" class="np-btn" id="np-pedidos">9 · Pedidos</button>
+      <button onclick="showScreen('perfil')" class="np-btn" id="np-perfil">10 · Perfil</button>
+    </div>
+  </div>
+
+</div><!-- /app-wrapper -->
+
+<nav class="mobile-nav" aria-label="Navegación principal">
+  <button class="mobile-nav-btn active" onclick="showScreen('home')">Inicio</button>
+  <button class="mobile-nav-btn" onclick="showScreen('marketplace')">Marketplace</button>
+  <button class="mobile-nav-btn" onclick="showScreen('ferias')">Ferias</button>
+  <button class="mobile-nav-btn" onclick="showScreen('pedidos')">Pedidos</button>
+  <button class="mobile-nav-btn" onclick="showScreen('perfil')">Perfil</button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
